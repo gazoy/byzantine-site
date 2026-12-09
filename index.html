@@ -7,6 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <title>Byzantine — 100 mosaics drawn on-chain by a Byzantine-robust rule</title>
 <meta name="description" content="One hundred mosaics, each drawn on Ethereum from the weights one client submitted in a federated-learning round. Twenty clients were poisoned. The contract decides which tokens to trust.">
+<!-- Nine tiles of the collection's own palette on its trusted ground, one of them tarnished.
+     Inline as a data: URI, not a file: the policy allows img-src data: and nothing else, so a
+     favicon.ico beside the page would be refused by the browser -- and the origin holds one
+     file by design. No second request either. -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23120e0b'/><rect x='1' y='1' width='4' height='4' fill='%23d9aa2b'/><rect x='6' y='1' width='4' height='4' fill='%231c3f95'/><rect x='11' y='1' width='4' height='4' fill='%23d9aa2b'/><rect x='1' y='6' width='4' height='4' fill='%23efe5cc'/><rect x='6' y='6' width='4' height='4' fill='%23d9aa2b'/><rect x='11' y='6' width='4' height='4' fill='%238f1d21'/><rect x='1' y='11' width='4' height='4' fill='%23d9aa2b'/><rect x='6' y='11' width='4' height='4' fill='%239a917f'/><rect x='11' y='11' width='4' height='4' fill='%2317694f'/></svg>">
 <style>
 :root { color-scheme: light dark; --bg:#f5f1e8; --fg:#1d1815; --dim:#5d564c; --line:#d8d0c0; --card:#fbf8f2; --gold:#866414; --warn:#7a4a12; --bad:#8f1d21; --ok:#17694f; --focus:#1d4ed8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#120e0b; --fg:#ece4d4; --dim:#a79e8d; --line:#2e2822; --card:#181410; --gold:#d9aa2b; --warn:#d9a44a; --bad:#d98a74; --ok:#6fbf9b; --focus:#8ab4ff; } }
