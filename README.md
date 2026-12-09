@@ -45,7 +45,27 @@ and style, and a browser refuses the page if a single byte differs.
 - **Custom domain**: `www.byzantinefault.art` (the `CNAME` file in this repository).
 - **Enforce HTTPS**: on. The page's canonical address is `https://`, and its frame check compares
   against it.
-- DNS at name.com: `CNAME` record on host `www` answering `gazoy.github.io`, and the apex
-  `byzantinefault.art` forwarded to `https://www.byzantinefault.art`. The apex must not serve the
-  page itself: two live hostnames are two origins with two separate storage areas, and a visitor
-  could then see a pending mint on one and a clean slate on the other.
+- DNS at name.com:
+
+  | record | host | answer |
+  |---|---|---|
+  | CNAME | `www` | `gazoy.github.io` |
+  | A | `@` | `185.199.108.153` |
+  | A | `@` | `185.199.109.153` |
+  | A | `@` | `185.199.110.153` |
+  | A | `@` | `185.199.111.153` |
+  | AAAA | `@` | `2606:50c0:8000::153` |
+  | AAAA | `@` | `2606:50c0:8001::153` |
+  | AAAA | `@` | `2606:50c0:8002::153` |
+  | AAAA | `@` | `2606:50c0:8003::153` |
+
+  The apex points at GitHub rather than at a registrar URL forward. GitHub then redirects
+  `byzantinefault.art` to `www.byzantinefault.art` by itself, because this repository's `CNAME`
+  file names the www host, and it issues certificates for both names. A registrar forward gives
+  the same redirect over HTTP but commonly holds no certificate for the apex, so anyone typing
+  `https://byzantinefault.art` meets a certificate warning on a page whose whole claim is that it
+  can be trusted.
+
+  The apex must never *serve* the page, only redirect to it. Two live hostnames are two origins
+  with two separate storage areas, and a visitor could then see a pending mint on one and a clean
+  slate on the other. A redirect leaves nothing at the apex to hold storage at all.
